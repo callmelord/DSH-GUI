@@ -66,7 +66,13 @@ Exec=/你的路径/DSH-GUI/start.sh
 Icon=/你的路径/DSH-GUI/build/icon.png
 Terminal=false
 Categories=Development;
+# 关键：让 GNOME 把运行中的窗口和这个 desktop 文件对上，Dock 才会显示正确图标
+# 取值必须等于窗口的 WM_CLASS（可用 `xprop WM_CLASS` 查看），Electron 默认等于 package.json 的 name
+StartupWMClass=dsh-gui
 ```
+
+> 如果 Dock 里显示的是通用图标，几乎都是 `StartupWMClass` 没对上：
+> `xprop WM_CLASS` 看窗口实际类名，抄进这一行，再 `update-desktop-database ~/.local/share/applications`。
 
 ## 配置
 
