@@ -5,6 +5,9 @@ import { VideoPlay, VideoPause, Refresh, Link, Monitor } from '@element-plus/ico
 
 const status = ref({ running: false, starting: false, uptimeText: '', pids: [], port: 3080, version: '', tokenUrl: null, logFile: '' })
 const busy = ref(false)
+// 自定义头图；缺失时自动退回小火箭（保证别人 clone 下来也能用）
+const heroSrc = ref('./hero.png')
+const heroOk = ref(true)
 const copied = ref(false)
 let timer = null
 
@@ -65,7 +68,15 @@ onUnmounted(() => clearInterval(timer))
 <template>
   <div class="page">
     <div class="hero">
-      <div class="hero-icon" :style="{ opacity: status.running ? 1 : 0.55 }">🚀</div>
+      <img
+        v-if="heroOk"
+        :src="heroSrc"
+        class="hero-icon"
+        style="object-fit: cover; padding: 0"
+        :style="{ opacity: status.running ? 1 : 0.55 }"
+        @error="heroOk = false"
+      />
+      <div v-else class="hero-icon" :style="{ opacity: status.running ? 1 : 0.55 }">🚀</div>
       <div class="hero-title">
         <span :class="status.running ? 'ok-dot' : 'bad-dot'" />
         {{ status.running ? 'DSH 已启动' : 'DSH 未运行' }}

@@ -74,6 +74,20 @@ StartupWMClass=dsh-gui
 > 如果 Dock 里显示的是通用图标，几乎都是 `StartupWMClass` 没对上：
 > `xprop WM_CLASS` 看窗口实际类名，抄进这一行，再 `update-desktop-database ~/.local/share/applications`。
 
+
+## 自定义头图（可选）
+
+启动页那个圆形图标默认是个 🚀 表情。想换成自己的图：
+
+```bash
+# 正方形 PNG，建议 512x512
+cp 你的图.png public/hero.png
+npm run build
+```
+
+`public/hero.png` 已在 `.gitignore` 里 —— 放自己的图不会被推到公开仓库；
+没有这个文件时界面会自动退回 🚀，不影响别人 clone 下来使用。
+
 ## 配置
 
 | 项 | 默认 | 说明 |
