@@ -1,0 +1,23 @@
+{
+  "name": "dsh-gui",
+  "version": "0.1.0",
+  "description": "DeepSeek Harness 图形控制面板：启动/停止/日志/环境自检（Electron + Vue 3 + Element Plus）",
+  "main": "electron/main.js",
+  "scripts": {
+    "build": "vite build",
+    "start": "vite build && electron . --no-sandbox",
+    "dev": "vite"
+  },
+  "dependencies": {
+    "vue": "^3.5.13",
+    "element-plus": "^2.9.1",
+    "@element-plus/icons-vue": "^2.3.1"
+  },
+  "devDependencies": {
+    "vite": "^6.0.7",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "electron": "^33.3.1"
+  },
+  "license": "MIT",
+  "author": "EPenguin"
+}
